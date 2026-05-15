@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext'
 import { projects } from '../data/projects'
 import type { Project, ProjectCategory } from '../data/types'
 import { SectionHeader } from './SectionHeader'
-import { StatusBadge, StackTags } from './ProjectBits'
+import { LeadAreaChips, StatusBadge, StackTags } from './ProjectBits'
 import { ProjectModal } from './ProjectModal'
 import type { UiKey } from '../i18n/ui'
 
@@ -138,8 +138,21 @@ function ProjectCard({
         {project.summary[lang]}
       </p>
 
+      {/* Lead areas — what the author drove on this project */}
+      {project.leadAreas.length > 0 && (
+        <div className="mt-4 flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="font-mono text-[10px] text-text-faint"
+          >
+            {`// ${t('labelLead')}`}
+          </span>
+          <LeadAreaChips areas={project.leadAreas} />
+        </div>
+      )}
+
       {/* Stack */}
-      <div className="mt-4">
+      <div className="mt-3">
         <StackTags stack={project.stack} limit={4} />
       </div>
 

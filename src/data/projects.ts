@@ -41,6 +41,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     contribution: 80,
+    leadAreas: ['BE', 'INFRA'],
     responsibilities: {
       ko: [
         'GitLab–Jenkins 기반 자동 빌드/배포 파이프라인 설계 및 구축',
@@ -126,6 +127,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     contribution: 80,
+    leadAreas: ['BE', 'INFRA', 'DATA'],
     responsibilities: {
       ko: [
         '3-Tier 이중화 인프라 아키텍처 설계 및 마이그레이션 수행',
@@ -213,6 +215,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     contribution: 50,
+    leadAreas: ['BE', 'FE'],
     responsibilities: {
       ko: [
         '차량용 안내 단말기 하이브리드 앱 개발 (GPS 기반 정류장 실시간 표출)',
@@ -279,6 +282,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     contribution: 60,
+    leadAreas: ['BE', 'DATA'],
     responsibilities: {
       ko: [
         '공공기관 사고·돌발정보 연계 시스템 고도화 (데이터 수집·정합성 검증 로직 개선)',
@@ -364,6 +368,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     contribution: 50,
+    leadAreas: ['BE', 'INFRA'],
     responsibilities: {
       ko: [
         '단독 개발자로 투입되어 업무 기능 개발부터 인프라 전환·서버 구축까지 프로젝트 전 영역을 책임지고 수행',
@@ -432,6 +437,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     contribution: 100,
+    leadAreas: ['BE', 'INFRA'],
     responsibilities: {
       ko: [
         'Kafka 기반 이벤트 스트리밍 구조 설계 및 실습',

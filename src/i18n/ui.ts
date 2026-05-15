@@ -64,6 +64,8 @@ export const ui = {
   labelStack: { ko: '기술 스택', en: 'Tech Stack' },
   labelGallery: { ko: '갤러리', en: 'Gallery' },
   labelContribution: { ko: '담당 비중', en: 'Contribution' },
+  labelLead: { ko: '주도', en: 'lead' },
+  labelLeadAreas: { ko: '주도 영역', en: 'Lead Areas' },
   galleryPlaceholder: { ko: '이미지 준비 중', en: 'Images coming soon' },
   problemsEmpty: {
     ko: '아직 정리된 문제 해결 사례가 없습니다.',

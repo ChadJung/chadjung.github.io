@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import type { Project, ProblemCase } from '../data/types'
-import { MetricCard, StackTags, StatusBadge } from './ProjectBits'
+import { LeadAreaChips, MetricCard, StackTags, StatusBadge } from './ProjectBits'
 import type { UiKey } from '../i18n/ui'
 
 /**
@@ -265,6 +265,14 @@ function ResponsibilitiesPanel({ project }: { project: Project }) {
 
   return (
     <div className="flex flex-col gap-7">
+      {/* Lead areas */}
+      {project.leadAreas.length > 0 && (
+        <div>
+          <PanelLabel>{t('labelLeadAreas')}</PanelLabel>
+          <LeadAreaChips areas={project.leadAreas} />
+        </div>
+      )}
+
       {/* Contribution bar */}
       <div>
         <div className="mb-2 flex items-baseline justify-between">

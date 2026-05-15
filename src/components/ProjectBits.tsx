@@ -1,5 +1,9 @@
 import { useApp } from '../context/AppContext'
-import type { MetricCard as MetricCardType, ProjectStatus } from '../data/types'
+import type {
+  LeadArea,
+  MetricCard as MetricCardType,
+  ProjectStatus,
+} from '../data/types'
 
 /**
  * @file Small shared building blocks for project cards and the detail modal.
@@ -68,5 +72,25 @@ export function MetricCard({ metric }: { metric: MetricCardType }) {
         {metric.label[lang]}
       </div>
     </div>
+  )
+}
+
+/**
+ * Lead-area chips: areas the author led on this project (BE/FE/INFRA/DATA).
+ * Outlined accent style — visually distinguishable from muted StackTags.
+ */
+export function LeadAreaChips({ areas }: { areas: LeadArea[] }) {
+  if (areas.length === 0) return null
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {areas.map((area) => (
+        <li
+          key={area}
+          className="border border-accent px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-accent"
+        >
+          {area}
+        </li>
+      ))}
+    </ul>
   )
 }

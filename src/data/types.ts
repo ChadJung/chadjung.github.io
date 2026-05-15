@@ -89,6 +89,9 @@ export interface Certification {
 /** 프로젝트 필터 카테고리. 한 프로젝트가 다중 태그를 가질 수 있다. */
 export type ProjectCategory = 'backend' | 'frontend' | 'personal' | 'responsive'
 
+/** 본인이 주도(lead)한 기술 영역. 카드/모달에 칩으로 노출. */
+export type LeadArea = 'BE' | 'FE' | 'INFRA' | 'DATA'
+
 export type ProjectStatus = 'ongoing' | 'done'
 
 /** 핵심 성과 지표 카드 (예: 값 '90%' + 라벨 '배포 시간 단축'). */
@@ -133,6 +136,8 @@ export interface Project {
   /* --- 상세: 담당 업무 탭 --- */
   /** 담당 비중 (0~100). */
   contribution: number
+  /** 본인이 주도한 기술 영역 (BE/FE/INFRA/DATA). 비어 있으면 칩 미표시. */
+  leadAreas: LeadArea[]
   responsibilities: LocalizedList
 
   /* --- 상세: 문제 해결 탭 --- */

@@ -30,7 +30,7 @@ export const projects: Project[] = [
     client: { ko: '한국도로교통공단', en: 'Korea Road Traffic Authority (KoROAD)' },
     period: { ko: '2025.10 - 2026.01', en: 'Oct 2025 - Jan 2026' },
     role: { ko: 'PL · SE (Senior Engineer)', en: 'PL · Senior Engineer' },
-    teamSize: { ko: '확인 필요', en: 'TBD' },
+    teamSize: { ko: '5인 (PL · PM · 개발자 3)', en: '5 (PL · PM · 3 devs)' },
     metrics: [
       { value: '~90%', label: { ko: '배포 소요 시간 단축', en: 'Deployment time reduced' } },
       { value: '3종', label: { ko: '시험·교정·검사 업무 통합', en: 'Domains unified' } },
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     client: { ko: '한국도로교통공단', en: 'Korea Road Traffic Authority (KoROAD)' },
     period: { ko: '2024.07 - 2025.12', en: 'Jul 2024 - Dec 2025' },
     role: { ko: 'PL · SE (Senior Engineer)', en: 'PL · Senior Engineer' },
-    teamSize: { ko: '확인 필요', en: 'TBD' },
+    teamSize: { ko: '3인 (PL · PM · 개발자 1)', en: '3 (PL · PM · 1 dev)' },
     metrics: [
       { value: '3-Tier', label: { ko: '인프라 이중화 전환', en: 'Tiered redundant infra' } },
       { value: 'Oracle→PG', label: { ko: 'DB 마이그레이션', en: 'Database migration' } },
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     client: { ko: '원주시 (DRT 구축사업)', en: 'Wonju City (DRT project)' },
     period: { ko: '2023.01 - 2023.04', en: 'Jan 2023 - Apr 2023' },
     role: { ko: '개발 · AE (Assistant Engineer)', en: 'Developer · Assistant Engineer' },
-    teamSize: { ko: '확인 필요', en: 'TBD' },
+    teamSize: { ko: '5인 (PM · PL · 개발자 3)', en: '5 (PM · PL · 3 devs)' },
     metrics: [
       { value: '3종', label: { ko: '단말기·기사앱·웹 통합', en: 'Terminal/app/web clients' } },
       { value: '실시간', label: { ko: 'GPS 위치 연동', en: 'Real-time GPS sync' } },
@@ -268,7 +268,7 @@ export const projects: Project[] = [
     client: { ko: '한국도로교통공단 도시교통정보센터', en: 'KoROAD Urban Traffic Information Center' },
     period: { ko: '2022.07 - 2024.10', en: 'Jul 2022 - Oct 2024' },
     role: { ko: 'PL · 개발 · AE (Assistant Engineer)', en: 'PL · Developer · Assistant Engineer' },
-    teamSize: { ko: '확인 필요', en: 'TBD' },
+    teamSize: { ko: '3인 (PL · PM · 개발자 1)', en: '3 (PL · PM · 1 dev)' },
     metrics: [
       { value: 'Open API', label: { ko: '대외 연계 표준화', en: 'External integration standardized' } },
       { value: '전국', label: { ko: '노드링크 데이터 구축', en: 'Nationwide node-link data' } },
@@ -353,7 +353,7 @@ export const projects: Project[] = [
     client: { ko: '한국도로교통공단', en: 'Korea Road Traffic Authority (KoROAD)' },
     period: { ko: '2021.09 - 2021.12', en: 'Sep 2021 - Dec 2021' },
     role: { ko: '개발 · AE (Assistant Engineer)', en: 'Developer · Assistant Engineer' },
-    teamSize: { ko: '확인 필요', en: 'TBD' },
+    teamSize: { ko: '3인 (PL · PM · 기술지원, 개발 단독)', en: '3 (PL · PM · tech support, sole developer)' },
     metrics: [
       { value: '6대', label: { ko: '서버 구성 설계·구축', en: 'Servers designed & built' } },
       { value: '단일→3-Tier', label: { ko: '인프라 이중화 전환', en: 'Infra redundancy migration' } },

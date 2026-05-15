@@ -366,12 +366,14 @@ export const projects: Project[] = [
     contribution: 50,
     responsibilities: {
       ko: [
+        '단독 개발자로 투입되어 업무 기능 개발부터 인프라 전환·서버 구축까지 프로젝트 전 영역을 책임지고 수행',
         '보호구역·안전속도 관리 시스템 업무 기능 고도화 (CRUD, 데이터 관리 로직 확장)',
         '단일 서버 구조 → 3-Tier 이중화 구조(Web/WAS/DB)로의 인프라 전환 주도',
         '총 6대 서버 구성 설계 및 구축',
         'Linux 기반 서버 환경 세팅 및 서비스 배포 구조 정립, 트래픽 분산 구조 구현',
       ],
       en: [
+        'Served as the sole developer, owning the entire project end-to-end from feature development through infrastructure migration and server build-out',
         'Enhanced business features of the protection-zone/safe-speed system (CRUD, extended data-management logic)',
         'Led the infrastructure migration from a single-server structure to a 3-tier redundant Web/WAS/DB structure',
         'Designed and built a 6-server configuration',

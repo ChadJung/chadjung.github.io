@@ -118,8 +118,20 @@ export const projects: Project[] = [
     role: { ko: 'PL · SE (Senior Engineer)', en: 'PL · Senior Engineer' },
     teamSize: { ko: '3인 (PL · PM · 개발자 1)', en: '3 (PL · PM · 1 dev)' },
     metrics: [
-      { value: '3-Tier', label: { ko: '인프라 이중화 전환', en: 'Tiered redundant infra' } },
-      { value: 'Oracle→PG', label: { ko: 'DB 마이그레이션', en: 'Database migration' } },
+      {
+        value: '70GB',
+        label: {
+          ko: 'Oracle→PostgreSQL 마이그레이션 (59 tables, 히스토리 포함)',
+          en: 'Oracle→PostgreSQL migration (59 tables, history incl.)',
+        },
+      },
+      {
+        value: '3만건/년',
+        label: {
+          ko: '장비 검사 결과 처리 규모',
+          en: 'Annual inspection records processed',
+        },
+      },
     ],
     background: {
       ko: '검사 업무 시스템이 단일 인프라에서 운영되어 장애 시 서비스 중단 위험이 컸고, Oracle 라이선스 비용 부담이 있었다. 고가용성 인프라와 비용 효율적인 DB로의 전환이 필요했다.',
@@ -206,8 +218,20 @@ export const projects: Project[] = [
     role: { ko: '개발 · AE (Assistant Engineer)', en: 'Developer · Assistant Engineer' },
     teamSize: { ko: '5인 (PM · PL · 개발자 3)', en: '5 (PM · PL · 3 devs)' },
     metrics: [
-      { value: '3종', label: { ko: '단말기·기사앱·웹 통합', en: 'Terminal/app/web clients' } },
-      { value: '실시간', label: { ko: 'GPS 위치 연동', en: 'Real-time GPS sync' } },
+      {
+        value: '3종',
+        label: {
+          ko: '단말기·기사앱·웹 통합',
+          en: 'Terminal/app/web clients',
+        },
+      },
+      {
+        value: '5종 노선',
+        label: {
+          ko: '고정 1 + 자유 4 노선 운영 (차량 2대)',
+          en: '1 fixed + 4 free routes (2 vehicles)',
+        },
+      },
     ],
     background: {
       ko: '수요 응답형 대중교통은 차량 위치와 운행 상태를 실시간으로 공유해야 한다. 차량 단말기, 기사 앱, 관리 웹이 동일한 위치·운행 데이터를 일관되게 바라보는 통합 운영 구조가 필요했다.',
@@ -273,8 +297,27 @@ export const projects: Project[] = [
     role: { ko: 'PL · 개발 · AE (Assistant Engineer)', en: 'PL · Developer · Assistant Engineer' },
     teamSize: { ko: '3인 (PL · PM · 개발자 1)', en: '3 (PL · PM · 1 dev)' },
     metrics: [
-      { value: 'Open API', label: { ko: '대외 연계 표준화', en: 'External integration standardized' } },
-      { value: '전국', label: { ko: '노드링크 데이터 구축', en: 'Nationwide node-link data' } },
+      {
+        value: '360만+',
+        label: {
+          ko: '전국 노드링크 DB 반영·검수 (노드 30만 · 회전 10만 · 링크 120만 · 논리링크 200만)',
+          en: 'Nationwide node-link records ingested/validated (3.6M+ rows)',
+        },
+      },
+      {
+        value: '6~7개',
+        label: {
+          ko: '외부 연계 기관 (국토부·서울시설공단·경찰청·경기도청 등)',
+          en: 'External agencies integrated (MOLIT, SISUL, KNPA, Gyeonggi-do, etc.)',
+        },
+      },
+      {
+        value: '약 300개',
+        label: {
+          ko: '전국 취약구간 폴리곤 자동 생성 (건기연 원본 활용)',
+          en: 'Vulnerable-section polygons auto-generated (from KICT source)',
+        },
+      },
     ],
     background: {
       ko: '교통정보 제공 시스템은 외부 기관의 사고·돌발 정보를 수집하고 Open API로 데이터를 개방한다. 대외 연계 처리의 오류와 응답 성능, 공간 데이터 구축의 수작업 부담이 과제였다.',
@@ -427,10 +470,8 @@ export const projects: Project[] = [
     period: { ko: '진행 중', en: 'In progress' },
     role: { ko: '개인 개발', en: 'Solo developer' },
     teamSize: { ko: '1인', en: 'Solo' },
-    metrics: [
-      { value: 'Kafka', label: { ko: '이벤트 스트리밍 학습', en: 'Event streaming' } },
-      { value: 'K8s', label: { ko: '컨테이너 오케스트레이션', en: 'Container orchestration' } },
-    ],
+    // 학습 진행 중이라 정량 metric 없음. 구체 수치 확보 후 채울 것.
+    metrics: [],
     background: {
       ko: '실무에서 다뤄온 모놀리식·SI 환경을 넘어 대용량 트래픽과 분산 시스템 운영 역량을 키우기 위해 Kafka·Redis·Kubernetes·Grafana 기반 마이크로서비스 환경을 직접 구성하며 학습 중이다. (상세 내용은 추후 보강 예정)',
       en: 'To grow beyond the monolithic/SI environments of past work and build skills in high-traffic, distributed-system operations, I am hands-on building a microservices environment with Kafka, Redis, Kubernetes and Grafana. (Details to be expanded later.)',

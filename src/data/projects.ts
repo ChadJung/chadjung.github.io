@@ -43,7 +43,8 @@ export const projects: Project[] = [
       {
         code: `flowchart TB
     Dev["Developer"] -->|git push| Git["GitLab · master"]
-    Git -->|trigger| C1
+    Git -->|push webhook| Hook(["Webhook<br/>triggers build"])
+    Hook --> C1
 
     subgraph Pipeline["Jenkins Pipeline · timeout 30m · no concurrent build"]
         direction TB

@@ -100,6 +100,18 @@ export interface MetricCard {
   label: Localized
 }
 
+/**
+ * 직접 작성한 다이어그램 (Mermaid 소스). 공공 내부 시스템이라 실제 화면
+ * 스크린샷을 노출할 수 없어, 아키텍처/흐름을 본인이 그린 도식으로 대체한다.
+ * 보안: IP·credential·이메일 등 민감 정보는 절대 포함하지 않는다.
+ */
+export interface Diagram {
+  /** Mermaid 소스 코드. */
+  code: string
+  /** 다이어그램 설명 캡션. */
+  caption: Localized
+}
+
 /** 문제 해결 사례: 상황 → 원인 → 해결 → 결과(정량) 4단 구조. */
 export interface ProblemCase {
   title: Localized
@@ -130,6 +142,8 @@ export interface Project {
   teamSize: Localized
   metrics: MetricCard[]
   background: Localized
+  /** 직접 작성한 Mermaid 다이어그램 (스크린샷 제약 대체). 없으면 빈 배열. */
+  diagrams: Diagram[]
   /** 갤러리 이미지 경로 목록 (없으면 빈 배열 → 플레이스홀더 표시). */
   gallery: string[]
 

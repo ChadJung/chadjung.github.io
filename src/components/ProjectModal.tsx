@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import type { Project, ProblemCase } from '../data/types'
 import { LeadAreaChips, MetricCard, StackTags, StatusBadge } from './ProjectBits'
+import { MermaidDiagram } from './MermaidDiagram'
 import type { UiKey } from '../i18n/ui'
 
 /**
@@ -225,10 +226,27 @@ function OverviewPanel({ project }: { project: Project }) {
         <StackTags stack={project.stack} />
       </div>
 
-      {/* Gallery */}
-      <div>
-        <PanelLabel>{t('labelGallery')}</PanelLabel>
-        {project.gallery.length > 0 ? (
+      {/* Diagrams (author-drawn, screenshot-free) */}
+      {project.diagrams.length > 0 && (
+        <div>
+          <PanelLabel>{t('labelDiagrams')}</PanelLabel>
+          <div className="flex flex-col gap-5">
+            {project.diagrams.map((diagram, i) => (
+              <figure key={i} className="flex flex-col gap-2">
+                <MermaidDiagram code={diagram.code} />
+                <figcaption className="font-mono text-[11px] leading-relaxed text-text-faint">
+                  {diagram.caption[lang]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Gallery — images if present; placeholder only when no diagrams either */}
+      {project.gallery.length > 0 ? (
+        <div>
+          <PanelLabel>{t('labelGallery')}</PanelLabel>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {project.gallery.map((src, i) => (
               <img
@@ -240,19 +258,24 @@ function OverviewPanel({ project }: { project: Project }) {
               />
             ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {[0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className="flex aspect-video items-center justify-center border border-dashed border-border bg-surface-raised font-mono text-[11px] text-text-faint"
-              >
-                {t('galleryPlaceholder')}
-              </div>
-            ))}
+        </div>
+      ) : (
+        project.diagrams.length === 0 && (
+          <div>
+            <PanelLabel>{t('labelGallery')}</PanelLabel>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  className="flex aspect-video items-center justify-center border border-dashed border-border bg-surface-raised font-mono text-[11px] text-text-faint"
+                >
+                  {t('galleryPlaceholder')}
+                </div>
+              ))}
+            </div>
           </div>
-        )}
-      </div>
+        )
+      )}
     </div>
   )
 }

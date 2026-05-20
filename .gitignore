@@ -24,3 +24,6 @@ dist-ssr
 # Tool dirs — may appear at root or nested, so left unanchored.
 .moai/
 .claude/
+
+# Playwright MCP test artifacts (screenshots, snapshots, console logs)
+.playwright-mcp/

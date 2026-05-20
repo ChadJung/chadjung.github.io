@@ -62,6 +62,7 @@ export const ui = {
   labelTeamSize: { ko: '팀 규모', en: 'Team Size' },
   labelBackground: { ko: '프로젝트 배경', en: 'Background' },
   labelStack: { ko: '기술 스택', en: 'Tech Stack' },
+  labelDiagrams: { ko: '아키텍처 / 다이어그램', en: 'Architecture / Diagrams' },
   labelGallery: { ko: '갤러리', en: 'Gallery' },
   labelContribution: { ko: '담당 비중', en: 'Contribution' },
   labelLead: { ko: '주도', en: 'lead' },

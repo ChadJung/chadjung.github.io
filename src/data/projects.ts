@@ -39,6 +39,29 @@ export const projects: Project[] = [
       ko: '시험·교정·검사 업무가 분리 운영되어 접수·이력 관리가 분산되어 있었고, 배포가 수동으로 이루어져 오류와 롤백이 잦았다. 업무를 통합 관리하는 시스템과 자동화된 배포 환경이 필요했다.',
       en: 'Testing, calibration and inspection work were operated separately, so intake and history management were fragmented, and manual deployments caused frequent errors and rollbacks. An integrated management system and an automated deployment environment were needed.',
     },
+    diagrams: [
+      {
+        code: `flowchart TB
+    Dev["Developer"] -->|git push| Git["GitLab · master"]
+    Git -->|trigger| C1
+
+    subgraph Pipeline["Jenkins Pipeline · timeout 30m · no concurrent build"]
+        direction TB
+        C1["1 · Checkout<br/>GitLab master"]
+        C2["2 · Build<br/>Maven · JDK 17"]
+        C3["3 · Deploy<br/>SSH agent · scp"]
+        C1 --> C2 --> C3
+    end
+
+    C3 -->|WAR| DevSrv["Dev Server<br/>Tomcat webapps"]
+    Pipeline -.->|on failure| Mail["Email alert → team"]
+    DevSrv -.->|manual · isolated network| Prod["Prod Server<br/>On-Premise"]`,
+        caption: {
+          ko: '통합인증 CI/CD 파이프라인 — GitLab push 시 Jenkins가 Checkout·Build(Maven/JDK17)·Deploy(SSH)를 자동 수행. 운영 서버는 폐쇄망(On-Premise)이라 개발망에서 접근할 수 없어 수동 배포로 분리.',
+          en: 'Unified-certification CI/CD pipeline — on GitLab push, Jenkins runs Checkout, Build (Maven/JDK17) and Deploy (SSH). The production server is on an isolated on-premise network unreachable from the dev network, so prod deploys are manual.',
+        },
+      },
+    ],
     gallery: [],
     contribution: 80,
     leadAreas: ['BE', 'INFRA'],
@@ -137,6 +160,7 @@ export const projects: Project[] = [
       ko: '검사 업무 시스템이 단일 인프라에서 운영되어 장애 시 서비스 중단 위험이 컸고, Oracle 라이선스 비용 부담이 있었다. 고가용성 인프라와 비용 효율적인 DB로의 전환이 필요했다.',
       en: 'The inspection system ran on a single infrastructure with high outage risk, and Oracle licensing was costly. A high-availability infrastructure and a cost-effective database were needed.',
     },
+    diagrams: [],
     gallery: [],
     contribution: 80,
     leadAreas: ['BE', 'INFRA', 'DATA'],
@@ -237,6 +261,7 @@ export const projects: Project[] = [
       ko: '수요 응답형 대중교통은 차량 위치와 운행 상태를 실시간으로 공유해야 한다. 차량 단말기, 기사 앱, 관리 웹이 동일한 위치·운행 데이터를 일관되게 바라보는 통합 운영 구조가 필요했다.',
       en: 'Demand-responsive transit must share vehicle location and operation status in real time. An integrated structure was needed so the vehicle terminal, driver app and management web all saw consistent location/operation data.',
     },
+    diagrams: [],
     gallery: [],
     contribution: 50,
     leadAreas: ['BE', 'FE'],
@@ -323,6 +348,7 @@ export const projects: Project[] = [
       ko: '교통정보 제공 시스템은 외부 기관의 사고·돌발 정보를 수집하고 Open API로 데이터를 개방한다. 대외 연계 처리의 오류와 응답 성능, 공간 데이터 구축의 수작업 부담이 과제였다.',
       en: 'The traffic-information system collects accident/incident data from external agencies and exposes data via Open APIs. Integration errors, response performance and the manual burden of building spatial data were the key challenges.',
     },
+    diagrams: [],
     gallery: [],
     contribution: 60,
     leadAreas: ['BE', 'DATA'],
@@ -409,6 +435,7 @@ export const projects: Project[] = [
       ko: '보호구역·안전속도 관리 시스템이 Web/WAS 통합 단일 서버 구조로 운영되어 장애 대응 체계가 취약했다. 가용성을 확보할 수 있는 인프라 아키텍처 전환이 필요했다.',
       en: 'The protection-zone/safe-speed system ran on a single server with combined Web/WAS, leaving a weak incident-response posture. A migration to an infrastructure architecture securing availability was needed.',
     },
+    diagrams: [],
     gallery: [],
     contribution: 50,
     leadAreas: ['BE', 'INFRA'],
@@ -476,6 +503,7 @@ export const projects: Project[] = [
       ko: '실무에서 다뤄온 모놀리식·SI 환경을 넘어 대용량 트래픽과 분산 시스템 운영 역량을 키우기 위해 Kafka·Redis·Kubernetes·Grafana 기반 마이크로서비스 환경을 직접 구성하며 학습 중이다. (상세 내용은 추후 보강 예정)',
       en: 'To grow beyond the monolithic/SI environments of past work and build skills in high-traffic, distributed-system operations, I am hands-on building a microservices environment with Kafka, Redis, Kubernetes and Grafana. (Details to be expanded later.)',
     },
+    diagrams: [],
     gallery: [],
     contribution: 100,
     leadAreas: ['BE', 'INFRA'],

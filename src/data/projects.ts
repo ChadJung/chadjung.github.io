@@ -54,7 +54,7 @@ export const projects: Project[] = [
     end
 
     C3 -->|WAR| DevSrv["Dev Server<br/>Tomcat webapps"]
-    Pipeline -.->|on failure| Mail["Email alert → team"]
+    Pipeline -.-> Mail["on failure<br/>Email alert → team"]
     DevSrv -.->|manual · isolated network| Prod["Prod Server<br/>On-Premise"]`,
         caption: {
           ko: '통합인증 CI/CD 파이프라인 — GitLab push 시 Jenkins가 Checkout·Build(Maven/JDK17)·Deploy(SSH)를 자동 수행. 운영 서버는 폐쇄망(On-Premise)이라 개발망에서 접근할 수 없어 수동 배포로 분리.',

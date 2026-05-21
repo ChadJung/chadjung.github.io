@@ -15,7 +15,8 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Spring Boot', icon: 'springboot' },
       { name: 'JSP', icon: 'jinja' },
       { name: 'PostgreSQL', icon: 'postgresql' },
-      { name: 'Oracle', icon: 'oracle' },
+      // simple-icons removed the Oracle icon over trademark; empty slug → lettered badge.
+      { name: 'Oracle', icon: '' },
       { name: 'MySQL', icon: 'mysql' },
       { name: 'REST API', icon: 'openapiinitiative' },
     ],

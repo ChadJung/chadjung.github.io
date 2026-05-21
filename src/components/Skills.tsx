@@ -4,14 +4,15 @@ import { skillCategories } from '../data/skills'
 import { SectionHeader } from './SectionHeader'
 
 /**
- * Skill icon from the simple-icons CDN. Some slugs (e.g. trademark-removed
- * "oracle") 404 — on error we fall back to a lettered badge so the row
- * never shows a broken image.
+ * Skill icon from the simple-icons CDN. Skills with no slug (e.g. Oracle,
+ * whose icon was pulled from simple-icons over trademark) render a lettered
+ * badge directly — no failed request, no console 404. A runtime load error
+ * falls back to the same badge.
  */
 function SkillIcon({ icon, name }: { icon: string; name: string }) {
   const [failed, setFailed] = useState(false)
 
-  if (failed) {
+  if (!icon || failed) {
     return (
       <span
         aria-hidden="true"

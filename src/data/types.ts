@@ -80,6 +80,8 @@ export interface Certification {
   date: string
   name: Localized
   issuer: Localized
+  /** 등급/점수 (예: OPIc 'Advanced Low (AL)'). 있으면 배지로 강조. */
+  grade?: string
 }
 
 /* ------------------------------------------------------------------ */

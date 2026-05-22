@@ -36,8 +36,13 @@ export function Certifications() {
                 {cert.date}
               </span>
               <div>
-                <h3 className="text-base font-semibold text-text">
+                <h3 className="flex flex-wrap items-center gap-2 text-base font-semibold text-text">
                   {cert.name[lang]}
+                  {cert.grade && (
+                    <span className="border border-accent px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-accent">
+                      {cert.grade}
+                    </span>
+                  )}
                 </h3>
                 <p className="mt-0.5 text-sm text-text-muted">
                   {cert.issuer[lang]}

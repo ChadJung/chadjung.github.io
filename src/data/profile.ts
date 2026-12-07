@@ -10,12 +10,12 @@ export const profile: Profile = {
     en: 'Sangjun Jung',
   },
   title: {
-    ko: '풀스택 엔지니어 · LE (Leader Engineer)',
-    en: 'Full-Stack Engineer · LE (Leader Engineer)',
+    ko: 'Back-end Engineer · LE (Lead Engineer), TI 팀장',
+    en: 'Back-end Engineer · Lead Engineer, Technology Innovation Team Lead',
   },
   slogan: {
-    ko: '개발과 운영을 함께 책임지는 풀스택 엔지니어입니다. 인프라 아키텍처 전환부터 CI/CD 구축까지, 서비스의 안정성과 개발 효율을 함께 끌어올립니다.',
-    en: 'A full-stack engineer who owns both development and operations. From infrastructure migration to CI/CD pipelines, I improve service stability and engineering efficiency together.',
+    ko: '공공 교통 분야 시스템의 백엔드를 설계부터 운영까지 맡아 온 엔지니어입니다. Open API 운영, DB 마이그레이션, 서버 이중화 전환을 직접 수행했습니다.',
+    en: 'A back-end engineer who has owned public-sector traffic systems from design through operations, including Open API operation, database migrations and the move to redundant server infrastructure.',
   },
   email: 'jungsj11@gmail.com',
   github: 'https://github.com/ChadJung',

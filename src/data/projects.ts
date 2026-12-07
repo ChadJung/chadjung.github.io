@@ -32,7 +32,7 @@ export const projects: Project[] = [
     role: { ko: 'PL · SE (Senior Engineer)', en: 'PL · Senior Engineer' },
     teamSize: { ko: '5인 (PL · PM · 개발자 3)', en: '5 (PL · PM · 3 devs)' },
     metrics: [
-      { value: '~90%', label: { ko: '배포 소요 시간 단축', en: 'Deployment time reduced' } },
+      { value: 'CI/CD', label: { ko: 'GitLab–Jenkins 개발 서버 자동 빌드/배포', en: 'GitLab–Jenkins auto build/deploy to dev server' } },
       { value: '3종', label: { ko: '시험·교정·검사 업무 통합', en: 'Domains unified' } },
     ],
     background: {
@@ -96,8 +96,8 @@ export const projects: Project[] = [
           en: 'Connected GitLab version control with Jenkins to build an automated build/deploy pipeline and removed the manual deployment process.',
         },
         result: {
-          ko: '배포 소요 시간을 약 90% 단축하고 배포 오류·롤백 발생 빈도를 크게 낮췄다.',
-          en: 'Cut deployment time by ~90% and significantly reduced the frequency of deploy errors and rollbacks.',
+          ko: '빌드·배포 절차가 파이프라인으로 고정되어 담당자마다 절차가 달라지는 문제가 없어졌다. 운영 서버는 폐쇄망이라 수동 배포를 유지한다.',
+          en: 'Build and deploy steps are now fixed in the pipeline, so procedures no longer vary by person. Production stays on manual deployment because it sits on an isolated network.',
         },
       },
       {
@@ -197,8 +197,8 @@ export const projects: Project[] = [
           en: 'Re-architected and migrated the infrastructure to a 3-tier redundant Web/WAS/DB structure.',
         },
         result: {
-          ko: '서비스 중단 시간이 줄고 장애 대응 시간이 단축됐다.',
-          en: 'Service downtime and incident response time were both reduced.',
+          ko: '한 계층의 장애가 전체 서비스 중단으로 번지지 않는 구조가 됐다.',
+          en: 'A failure in one layer no longer brings the whole service down.',
         },
       },
       {
@@ -216,8 +216,8 @@ export const projects: Project[] = [
           en: 'Migrated data from Oracle to PostgreSQL, standardized the schema, then ran integrity validation and performance tuning.',
         },
         result: {
-          ko: '라이선스 비용을 절감하고 데이터 처리 성능을 개선했다.',
-          en: 'Reduced licensing cost and improved data-processing performance.',
+          ko: '59개 테이블, 70GB(히스토리 포함)를 정합성 검증까지 마쳐 이관하고 Oracle 라이선스 비용을 절감했다.',
+          en: 'Migrated 59 tables and 70GB (history included) with integrity validation completed, and reduced Oracle licensing cost.',
         },
       },
     ],
@@ -356,20 +356,20 @@ export const projects: Project[] = [
     responsibilities: {
       ko: [
         '공공기관 사고·돌발정보 연계 시스템 고도화 (데이터 수집·정합성 검증 로직 개선)',
-        '교통정보 개방 데이터(REST Open API) 응답 구조 표준화 및 성능 개선',
+        '교통정보 개방 데이터(REST Open API) 고도화 및 운영: 응답 구조 표준화, 하위 호환 유지',
         'Web/WAS/DB 서버 운영 및 장애 분석·조치',
-        '전국 노드링크 데이터 신규 구축 및 취약구간 Polygon 공간 데이터 자동 생성 파이프라인 구현',
+        '전국 노드링크 데이터 DB 반영·검수 및 취약구간 Polygon 공간 데이터 자동 생성 구현',
       ],
       en: [
         'Enhanced the public-agency accident/incident integration system (improved data collection and integrity-validation logic)',
-        'Standardized REST Open API response structure and improved performance',
+        'Enhanced and operated the REST Open API: standardized the response structure while keeping backward compatibility',
         'Operated Web/WAS/DB servers and handled incident analysis and response',
-        'Built nationwide node-link data and an automated pipeline generating polygon spatial data for vulnerable sections',
+        'Ingested and validated nationwide node-link data and implemented automated generation of polygon spatial data for vulnerable sections',
       ],
     },
     problems: [
       {
-        title: { ko: '대외 연계 API의 높은 오류 응답률', en: 'High error rate in external integration APIs' },
+        title: { ko: '기관마다 다른 연계 형식과 일관되지 않은 예외 처리', en: 'Per-agency formats and inconsistent exception handling' },
         situation: {
           ko: '외부 기관 데이터 연계 시 오류 응답이 잦아 교통정보의 신뢰성이 떨어졌다.',
           en: 'External agency data integration produced frequent error responses, lowering traffic-data reliability.',
@@ -383,8 +383,8 @@ export const projects: Project[] = [
           en: 'Improved external-integration API logic and integrity-validation logic, and standardized the Open API response structure.',
         },
         result: {
-          ko: '오류 응답률이 감소하고 데이터 조회 속도와 안정성이 향상됐다.',
-          en: 'Error response rates dropped and data query speed and stability improved.',
+          ko: '기관별 예외 케이스가 같은 검증 절차를 거치게 됐고, Open API는 기존 이용처의 하위 호환을 유지한 채 응답 구조를 통일했다.',
+          en: 'Exception cases from every agency now go through the same validation, and the Open API response structure was unified while keeping backward compatibility for existing consumers.',
         },
       },
       {
@@ -483,26 +483,26 @@ export const projects: Project[] = [
   {
     id: 'personal-msa',
     name: {
-      ko: 'MSA 학습용 사이드 프로젝트 (진행 중)',
-      en: 'MSA Learning Side Project (in progress)',
+      ko: '구독형 멤버십 서비스 (개인 프로젝트)',
+      en: 'Subscription Membership Service (personal project)',
     },
     summary: {
-      ko: 'Kafka·Redis·Kubernetes·Grafana를 직접 다뤄보는 마이크로서비스 학습 프로젝트.',
-      en: 'A microservices learning project hands-on with Kafka, Redis, Kubernetes and Grafana.',
+      ko: '모놀리식으로 만든 멤버십 서비스를 Kafka 이벤트 기반 마이크로서비스로 분리한 개인 프로젝트.',
+      en: 'A personal project that splits a monolithic membership service into Kafka event-driven microservices.',
     },
     categories: ['personal', 'backend'],
     status: 'ongoing',
-    stack: ['Java', 'Spring Boot', 'Kafka', 'Redis', 'Kubernetes', 'Grafana'],
+    stack: ['Java', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'Kafka', 'Redis', 'Prometheus', 'Grafana', 'Docker'],
     thumbnail: '🧪',
     client: { ko: '개인 프로젝트', en: 'Personal project' },
-    period: { ko: '진행 중', en: 'In progress' },
+    period: { ko: '2026.06 - 진행 중', en: 'Jun 2026 - In progress' },
     role: { ko: '개인 개발', en: 'Solo developer' },
     teamSize: { ko: '1인', en: 'Solo' },
-    // 학습 진행 중이라 정량 metric 없음. 구체 수치 확보 후 채울 것.
+    // Demo-scale project: no production traffic, so no performance metrics are claimed.
     metrics: [],
     background: {
-      ko: '실무에서 다뤄온 모놀리식·SI 환경을 넘어 대용량 트래픽과 분산 시스템 운영 역량을 키우기 위해 Kafka·Redis·Kubernetes·Grafana 기반 마이크로서비스 환경을 직접 구성하며 학습 중이다. (상세 내용은 추후 보강 예정)',
-      en: 'To grow beyond the monolithic/SI environments of past work and build skills in high-traffic, distributed-system operations, I am hands-on building a microservices environment with Kafka, Redis, Kubernetes and Grafana. (Details to be expanded later.)',
+      ko: '실무는 MyBatis 기반 단일 애플리케이션 구조였다. JPA, 서비스 분리, 비동기 메시징을 직접 구현해 보려고 구독형 멤버십(가입, 해지, 정기결제, 등급별 혜택) 도메인으로 시작했다. 회원 1,000명 시드 데이터 기준의 데모 규모이며 운영 트래픽을 받은 적은 없다.',
+      en: 'My work systems were single applications built on MyBatis. I started this project on a subscription-membership domain (sign-up, cancellation, recurring payment, tier benefits) to implement JPA, service separation and asynchronous messaging myself. It is demo scale, seeded with 1,000 members, and has never served production traffic.',
     },
     diagrams: [],
     gallery: [],
@@ -510,19 +510,58 @@ export const projects: Project[] = [
     leadAreas: ['BE', 'INFRA'],
     responsibilities: {
       ko: [
-        'Kafka 기반 이벤트 스트리밍 구조 설계 및 실습',
-        'Redis 캐시·세션 저장소 적용',
-        'Kubernetes 기반 컨테이너 오케스트레이션 구성',
-        'Grafana·Prometheus 기반 모니터링 대시보드 구축',
+        '모놀리식으로 먼저 구현한 뒤 API Gateway와 회원, 결제, 혜택 서비스로 분리. 서비스마다 DB 분리',
+        '결제 완료 후 멤버십 갱신은 Kafka 이벤트로 처리, 결제 전 회원 상태 확인은 캐시 없는 동기 REST 호출로 구분',
+        '혜택 조회용 회원 정보는 Redis에 60초 캐시하고 회원 상태 변경 이벤트를 받으면 캐시 삭제',
+        'Prometheus, Grafana 모니터링과 k6 부하 테스트 구성, Docker Compose로 실행',
       ],
       en: [
-        'Designing and practicing a Kafka-based event-streaming structure',
-        'Applying Redis as a cache and session store',
-        'Setting up Kubernetes-based container orchestration',
-        'Building a monitoring dashboard with Grafana and Prometheus',
+        'Built it as a monolith first, then split it into an API gateway plus member, payment and benefit services, each with its own database',
+        'Membership renewal after payment goes through Kafka events, while the member-status check before payment is a synchronous REST call with no cache',
+        'Member data for benefit lookups is cached in Redis for 60 seconds and evicted when a member-status event arrives',
+        'Set up Prometheus and Grafana monitoring and k6 load tests, run with Docker Compose',
       ],
     },
-    problems: [],
-    repoUrl: 'https://github.com/ChadJung',
+    problems: [
+      {
+        title: { ko: '비동기라고 생각한 Kafka 발행이 동기로 실행', en: 'Kafka publishing ran synchronously' },
+        situation: {
+          ko: '이벤트 발행을 @Async로 분리했는데 요청 스레드에서 그대로 실행되고 있었다.',
+          en: 'Event publishing was marked @Async but still ran on the request thread.',
+        },
+        cause: {
+          ko: '@EnableAsync 설정이 빠져 있어 @Async가 적용되지 않았다.',
+          en: '@EnableAsync was missing, so @Async had no effect.',
+        },
+        solution: {
+          ko: '@EnableAsync를 추가해 이벤트 발행을 요청 스레드에서 분리했다.',
+          en: 'Added @EnableAsync so event publishing no longer runs on the request thread.',
+        },
+        result: {
+          ko: 'Kafka가 내려가 있으면 가입, 결제 요청이 60초 동안 막혔다가 실패하던 문제가 없어졌다.',
+          en: 'Sign-up and payment requests no longer block for 60 seconds and fail when Kafka is down.',
+        },
+      },
+      {
+        title: { ko: 'Redis 캐시 직렬화 왕복 오류', en: 'Redis cache serialization round-trip errors' },
+        situation: {
+          ko: '혜택 목록을 캐시에 넣은 뒤 캐시 히트가 날 때마다 500 오류가 발생했다.',
+          en: 'After caching the benefit list, every cache hit returned a 500 error.',
+        },
+        cause: {
+          ko: 'GenericJackson2JsonRedisSerializer는 final 리스트 타입에 타입 정보를 붙이지 않는다. Stream.toList()가 만든 리스트가 그 경우여서 역직렬화가 실패했다.',
+          en: 'GenericJackson2JsonRedisSerializer omits the type id for final list types. Lists produced by Stream.toList() fall into that case, so deserialization failed.',
+        },
+        solution: {
+          ko: '캐시 대상 메서드가 ArrayList를 반환하도록 바꾸고, @Cacheable이 내부 호출로 우회되지 않도록 조회 로직을 별도 클래스로 분리했다.',
+          en: 'Changed the cached method to return an ArrayList and moved the lookup into a separate class so @Cacheable is not bypassed by self-invocation.',
+        },
+        result: {
+          ko: '캐시에 저장한 값이 그대로 조회된다.',
+          en: 'Cached values are read back correctly.',
+        },
+      },
+    ],
+    repoUrl: 'https://github.com/ChadJung/membership-service',
   },
 ]

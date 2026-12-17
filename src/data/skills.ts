@@ -13,12 +13,16 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Java', icon: 'openjdk' },
       { name: 'Spring', icon: 'spring' },
       { name: 'Spring Boot', icon: 'springboot' },
+      // No simple-icons entry for MyBatis; empty slug → lettered badge.
+      { name: 'MyBatis', icon: '' },
       { name: 'JSP', icon: 'jinja' },
       { name: 'PostgreSQL', icon: 'postgresql' },
       // simple-icons removed the Oracle icon over trademark; empty slug → lettered badge.
       { name: 'Oracle', icon: '' },
       { name: 'MySQL', icon: 'mysql' },
       { name: 'REST API', icon: 'openapiinitiative' },
+      { name: 'Flyway', icon: 'flyway' },
+      { name: 'JUnit', icon: 'junit5' },
     ],
   },
   {
@@ -33,7 +37,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'devops',
-    label: { ko: 'DevOps · 인프라', en: 'DevOps & Infra' },
+    label: { ko: 'DevOps · 인프라 · 도구', en: 'DevOps, Infra & Tools' },
     skills: [
       { name: 'Linux', icon: 'linux' },
       { name: 'Docker', icon: 'docker' },
@@ -42,6 +46,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Nginx', icon: 'nginx' },
       { name: 'Apache', icon: 'apache' },
       { name: 'Tomcat', icon: 'apachetomcat' },
+      { name: 'Claude Code', icon: 'claude' },
       { name: 'Kafka', icon: 'apachekafka', learning: true },
       { name: 'Redis', icon: 'redis', learning: true },
       { name: 'Kubernetes', icon: 'kubernetes', learning: true },

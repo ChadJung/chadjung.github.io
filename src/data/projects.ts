@@ -417,8 +417,8 @@ export const projects: Project[] = [
       en: 'KoROAD Protection Zone / Safe Speed Management System Enhancement',
     },
     summary: {
-      ko: '보호구역·안전속도 관리 시스템 기능 고도화와 단일 서버 → 3-Tier 이중화 인프라 전환 주도.',
-      en: 'Enhanced the protection-zone/safe-speed system and led the migration from a single server to a 3-tier redundant infrastructure.',
+      ko: '보호구역·안전속도 관리 시스템 기능 고도화와 단일 서버 → 3-Tier 이중화 인프라 전환.',
+      en: 'Enhanced the protection-zone/safe-speed system and migrated it from a single server to a 3-tier redundant infrastructure.',
     },
     categories: ['backend'],
     status: 'done',
@@ -429,7 +429,7 @@ export const projects: Project[] = [
     role: { ko: '개발 · AE (Assistant Engineer)', en: 'Developer · Assistant Engineer' },
     teamSize: { ko: '3인 (PL · PM · 기술지원, 개발 단독)', en: '3 (PL · PM · tech support, sole developer)' },
     metrics: [
-      { value: '6대', label: { ko: '서버 구성 설계·구축', en: 'Servers designed & built' } },
+      { value: '6대', label: { ko: '서버 구축', en: 'Servers built' } },
       { value: '단일→3-Tier', label: { ko: '인프라 이중화 전환', en: 'Infra redundancy migration' } },
     ],
     background: {
@@ -442,17 +442,17 @@ export const projects: Project[] = [
     leadAreas: ['BE', 'INFRA'],
     responsibilities: {
       ko: [
-        '단독 개발자로 투입되어 업무 기능 개발부터 인프라 전환·서버 구축까지 프로젝트 전 영역을 책임지고 수행',
+        '단독 개발자로 투입되어 업무 기능 개발과 서버 구축을 함께 수행',
         '보호구역·안전속도 관리 시스템 업무 기능 고도화 (CRUD, 데이터 관리 로직 확장)',
-        '단일 서버 구조 → 3-Tier 이중화 구조(Web/WAS/DB)로의 인프라 전환 주도',
-        '총 6대 서버 구성 설계 및 구축',
+        '단일 서버 구조 → 3-Tier 이중화 구조(Web/WAS/DB)로 인프라 전환',
+        '요구사항에 정의된 구성에 따라 서버 6대 구축',
         'Linux 기반 서버 환경 세팅 및 서비스 배포 구조 정립, 트래픽 분산 구조 구현',
       ],
       en: [
-        'Served as the sole developer, owning the entire project end-to-end from feature development through infrastructure migration and server build-out',
+        'Served as the sole developer, covering both feature development and server build-out',
         'Enhanced business features of the protection-zone/safe-speed system (CRUD, extended data-management logic)',
-        'Led the infrastructure migration from a single-server structure to a 3-tier redundant Web/WAS/DB structure',
-        'Designed and built a 6-server configuration',
+        'Migrated the infrastructure from a single-server structure to a 3-tier redundant Web/WAS/DB structure',
+        'Built 6 servers following the configuration defined in the requirements',
         'Set up the Linux-based server environment, established the deployment structure and implemented traffic distribution',
       ],
     },
@@ -468,8 +468,8 @@ export const projects: Project[] = [
           en: 'Without layer separation and redundancy, a single point of failure existed.',
         },
         solution: {
-          ko: 'Web/WAS/DB 계층을 분리한 3-Tier 이중화 구조로 인프라를 재설계하고 6대 서버 구성을 직접 구축, 트래픽 분산 구조를 구현했다.',
-          en: 'Re-architected the infrastructure into a 3-tier redundant Web/WAS/DB structure, built the 6-server configuration directly and implemented traffic distribution.',
+          ko: 'Web/WAS/DB 계층을 분리한 3-Tier 이중화 구조로 전환했다. 서버 6대를 직접 구축하고 트래픽 분산을 적용했다.',
+          en: 'Moved the system to a 3-tier redundant Web/WAS/DB structure, building the 6 servers and applying traffic distribution.',
         },
         result: {
           ko: '가용성과 장애 대응 체계를 확보하고 웹/WAS/DB 계층 분리 운영 기반을 마련했다.',
